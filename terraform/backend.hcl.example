@@ -1,0 +1,6 @@
+# Copy to backend.hcl and fill in (backend.hcl is git-ignored)
+bucket         = "datheon-tfstate-123456789012"
+key            = "datheon-devops/dev/terraform.tfstate"
+region         = "ap-south-1"
+dynamodb_table = "datheon-tf-locks"
+encrypt        = true
