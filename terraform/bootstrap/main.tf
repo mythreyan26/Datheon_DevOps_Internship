@@ -22,7 +22,7 @@ variable "use_localstack" {
 }
 
 provider "aws" {
-  region                      = var.aws_region
+  region                      = var.use_localstack ? "us-east-1" : var.aws_region
   access_key                  = var.use_localstack ? "test" : null
   secret_key                  = var.use_localstack ? "test" : null
   skip_credentials_validation = var.use_localstack

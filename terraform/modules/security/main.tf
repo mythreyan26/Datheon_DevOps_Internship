@@ -33,6 +33,11 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
   from_port                    = var.app_port
   to_port                      = var.app_port
   ip_protocol                  = "tcp"
+
+  # LocalStack forgets the description of SG-to-SG rules, which looks like drift.
+  lifecycle {
+    ignore_changes = [description]
+  }
 }
 
 # App accepts traffic only from the ALB
@@ -43,6 +48,11 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   from_port                    = var.app_port
   to_port                      = var.app_port
   ip_protocol                  = "tcp"
+
+  # LocalStack forgets the description of SG-to-SG rules, which looks like drift.
+  lifecycle {
+    ignore_changes = [description]
+  }
 }
 
 # App can call out on HTTPS only (updates, APIs) through the NAT

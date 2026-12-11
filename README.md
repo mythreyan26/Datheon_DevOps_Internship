@@ -119,7 +119,7 @@ terraform/
 
 **Try it for free with LocalStack** (a fake AWS on your laptop):
 ```bash
-docker run -d --name localstack -p 4566:4566 localstack/localstack
+docker run -d --name localstack -p 4566:4566 -e LOCALSTACK_AUTH_TOKEN localstack/localstack
 
 cd terraform/bootstrap
 terraform init
@@ -132,6 +132,8 @@ terraform plan  -var-file=localstack.tfvars          # shows what will be create
 terraform apply -var-file=localstack.tfvars
 terraform destroy -var-file=localstack.tfvars        # tear everything down
 ```
+> LocalStack now requires a free account token (Hobby plan, non-commercial use). Sign up at app.localstack.cloud, then set LOCALSTACK_AUTH_TOKEN in your terminal before starting the container: `$env:LOCALSTACK_AUTH_TOKEN="<your-token>"` (PowerShell) or `export LOCALSTACK_AUTH_TOKEN=<your-token>` (Mac/Linux).
+>
 > LocalStack's free version has no load balancer, so `localstack.tfvars` sets `create_alb = false`.
 
 **On real AWS:** `terraform.tfvars.example` and `backend.hcl.example` show what to fill in. Note that the NAT Gateway costs money while it exists, so run `terraform destroy` when done.
