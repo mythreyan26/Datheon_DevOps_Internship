@@ -23,14 +23,14 @@ jobs:
         python: ["3.11", "3.12"]
     defaults:
       run:
-        working-directory: app
+        working-directory: task1-docker/app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-          cache-dependency-path: app/requirements-dev.txt
+          cache-dependency-path: task1-docker/app/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - name: Lint with flake8
         run: flake8 . --max-line-length 100
@@ -55,7 +55,7 @@ jobs:
       - name: Bandit (SAST for Python)
         run: |
           pip install bandit
-          bandit -r app/app.py -ll
+          bandit -r task1-docker/app/app.py -ll
 
   # 3) Check that the Terraform code is formatted and valid
   terraform-validate:
@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: terraform
+        working-directory: task3-terraform
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
@@ -86,7 +86,7 @@ jobs:
       - name: Build image for scanning
         uses: docker/build-push-action@v6
         with:
-          context: ./app
+          context: ./task1-docker/app
           target: runner
           load: true
           tags: datheon-api:scan
@@ -121,7 +121,7 @@ jobs:
       - name: Push image
         uses: docker/build-push-action@v6
         with:
-          context: ./app
+          context: ./task1-docker/app
           target: runner
           push: ${{ github.event_name == 'push' }}
           tags: ${{ steps.meta.outputs.tags }}
