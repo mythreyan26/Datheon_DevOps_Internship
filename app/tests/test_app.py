@@ -34,8 +34,10 @@ class BrokenRedis:
 
 
 def make_client(monkeypatch, cache=None, db=None):
-    monkeypatch.setattr(app_module, "get_redis", lambda: cache or FakeRedis())
-    monkeypatch.setattr(app_module, "get_db", lambda: db or FakeConn())
+    fake_cache = cache or FakeRedis()
+    fake_db = db or FakeConn()
+    monkeypatch.setattr(app_module, "get_redis", lambda: fake_cache)
+    monkeypatch.setattr(app_module, "get_db", lambda: fake_db)
     return app_module.create_app().test_client()
 
 
