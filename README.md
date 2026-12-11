@@ -63,7 +63,7 @@ docker compose -f docker-compose.prod.yml down -v   # also deletes saved data
 | Normal image size | 1582 MB |
 | My optimized image size | 106 MB |
 | Size saved | 93 % (goal: more than 70%) |
-| Trivy HIGH/CRITICAL issues | checked by GitHub Actions |
+| Trivy HIGH/CRITICAL issues | 0 HIGH/CRITICAL (checked by GitHub Actions) |
 
 ---
 
