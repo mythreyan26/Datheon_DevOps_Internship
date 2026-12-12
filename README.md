@@ -32,6 +32,3 @@ See [`task1-docker/README.md`](task1-docker/README.md) for the measured image si
 - Why smaller images are faster and safer, and why containers should not run as root.
 - How a pipeline catches mistakes before they reach production.
 - How Infrastructure as Code makes cloud setup repeatable.
-
-## Demo video
-Coming soon (walkthrough script in [`docs/LINKEDIN_WALKTHROUGH.md`](docs/LINKEDIN_WALKTHROUGH.md)).
